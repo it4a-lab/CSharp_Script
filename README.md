@@ -76,7 +76,7 @@ appendFile(
 
 ## 📦 Installation
 
-Once the package is published on NuGet, install it using:
+**Install the package using**:
 
 ```bash
 dotnet add package CSharp_Script
@@ -90,7 +90,7 @@ Install-Package CSharp_Script
 
 ## 🚀 Quick Start
 
-There are two ways to use the library.
+**There are two ways to use the library.**
 
 ### Option 1: Prefixed style (explicit and avoids naming collisions)
 
@@ -162,6 +162,18 @@ using static CSharp_Script.cs;
 | `cursorPos` | Gets or sets the cursor position as `(left, top)`. |
 | `keyAvailable` | Checks whether a console key press is available. |
 
+**### 📝 Trace**
+
+| Method | Description |
+|---|---|
+| `trace(value)` | Writes a value to trace listeners followed by a newline. |
+| `traceWrite(value)` | Writes a value to trace listeners without a newline. |
+| `traceInfo(value)` | Writes an informational trace message. |
+| `traceWarn(value)` | Writes a warning trace message. |
+| `traceError(value)` | Writes an error trace message. |
+| `traceFlush()` | Flushes buffered output from trace listeners. |
+| `traceClose()` | Flushes and closes trace listeners. |
+
 ### 🔄 Conversion
 
 | Method | Description |
@@ -219,7 +231,7 @@ using static CSharp_Script.cs;
 | `atan(value)` | Calculates the inverse tangent. |
 | `atan2(y, x)` | Returns the angle in radians between the positive X-axis and the point `(x, y)`. Supports `float` and `double`. |
 | `floor(value)` | Rounds a number down. Supports `float` and `double`. |
-| `ceil(value)` | Rounds a number up. Supports `float` and `double`. |
+| `ceil(value)` | Rounds a number up. Supports `float`, `double` and `decimal`. |
 | `truncate(value)` | Removes the fractional part without rounding. Supports `float`, `double`, and `decimal`. |
 | `lerp(a, b, t)` | Linearly interpolates between two values. Supports `float`, `double`, and `decimal`. |
 | `inverseLerp(a, b, value)` | Calculates the interpolation factor for a value between two endpoints. Supports `float`, `double`, and `decimal`. |
@@ -260,6 +272,21 @@ using static CSharp_Script.cs;
 | `randomDecimal(min, max)` | Generates a random decimal number within the specified range. |
 | `randomBool()` | Generates a random boolean. |
 | `randomBytes(length)` | Generates an array of random bytes. |
+| `randomName(length)` | Generates a pseudorandom alphanumeric name containing only uppercase letters, lowercase letters, and digits. Defaults to 12 characters. Length must be between 3 and 20 characters. |
+
+**### ⏱️ Stopwatch**
+
+| Method / Property | Description |
+|---|---|
+| `timerStart()` | Starts the shared stopwatch, or resumes it if stopped. |
+| `timerResume()` | Resumes the shared stopwatch without resetting elapsed time. |
+| `timerStop()` | Stops the stopwatch without resetting elapsed time. |
+| `timerReset()` | Resets elapsed time to zero and stops the stopwatch. |
+| `timerRestart()` | Resets elapsed time to zero and immediately starts the stopwatch. |
+| `timerElapsed` | Gets the elapsed time as a `TimeSpan`. |
+| `timerMs` | Gets elapsed time in milliseconds as a `long`. |
+| `timerTicks` | Gets elapsed time in stopwatch ticks as a `long`. |
+| `timerRunning` | Checks whether the stopwatch is currently running. |
 
 ### 🔐 Cryptography
 
@@ -276,6 +303,7 @@ using static CSharp_Script.cs;
 | `secureBool()` | Generates a cryptographically secure random boolean. |
 | `securePassword(length)` | Generates a cryptographically secure random password containing at least one uppercase letter, one lowercase letter, one digit, and one special character. Defaults to 16 characters (minimum 4). |
 | `secureString(length)` | Generates a cryptographically secure random string containing uppercase letters, lowercase letters, digits, and special characters. Defaults to 16 characters. |
+| `secureName(length)` | Generates a cryptographically secure random alphanumeric name containing only uppercase letters, lowercase letters, and digits. Defaults to 12 characters. Length must be between 3 and 20 characters. |
 
 
 ### 🕒 Date & Time
@@ -319,6 +347,21 @@ using static CSharp_Script.cs;
 | `join(separator, values)` | Joins a collection of values into a string. |
 | `concat(values)` | Concatenates multiple objects into a string. |
 | `reverse(value)` | Reverses a string by text elements rather than individual UTF-16 characters. |
+
+### 🔎 Regex
+
+| Method | Description |
+|---|---|
+| `isMatch(value, pattern, options = RegexOptions.None)` | Checks whether a string contains a match for the specified regular expression. |
+| `match(value, pattern, options = RegexOptions.None)` | Gets the first match as a `Match` object. |
+| `matches(value, pattern, options = RegexOptions.None)` | Gets all matches as a `MatchCollection`. |
+| `matchCount(value, pattern, options = RegexOptions.None)` | Gets the number of matches found. |
+| `matchGroups(value, pattern, options = RegexOptions.None)` | Gets the captured groups from the first match as a string array, excluding the full match. |
+| `replace(value, pattern, replacement, options)` | Replaces regex matches with the specified replacement text. |
+| `replaceFirst(value, pattern, replacement, options = RegexOptions.None)` | Replaces only the first regex match. |
+| `split(value, pattern, options)` | Splits a string using a regular expression. |
+| `escape(value)` | Escapes regex special characters in a string. |
+| `unescape(value)` | Removes regex escaping from a string. |
 
 ### 📦 Collections
 
@@ -406,6 +449,31 @@ using static CSharp_Script.cs;
 | `fromJson<T>(json, typeInfo)` | Deserializes JSON using source-generated metadata (Native AOT). |
 | `writeJson(file, value, typeInfo)` | Serializes an object and writes it to a file using source-generated metadata (Native AOT). |
 | `readJson<T>(file, typeInfo)` | Reads JSON from a file and deserializes it into the specified type using source-generated metadata (Native AOT). |
+
+### 🌐 HTTP / HTTPS
+
+| Method / Property | Description |
+|---|---|
+| `get(url)` | Sends an HTTP GET request and returns the response body as a string. |
+| `get(url, cancellationToken)` | Sends an HTTP GET request with cancellation support. |
+| `post(url, content)` | Sends an HTTP POST request with JSON content and returns the response body. |
+| `put(url, content)` | Sends an HTTP PUT request with JSON content and returns the response body. |
+| `patch(url, content)` | Sends an HTTP PATCH request with JSON content and returns the response body. |
+| `delete(url)` | Sends an HTTP DELETE request and returns the response body. |
+| `head(url)` | Sends an HTTP HEAD request and checks whether the response indicates success. |
+| `send(method, url, content = null, contentType = "application/json")` | Sends a custom HTTP request using the specified method, URL, and optional content. |
+| `download(url)` | Downloads a URL and returns its response body as a string. |
+| `downloadBytes(url)` | Downloads a URL and returns its contents as a byte array. |
+| `downloadFile(url, destination)` | Downloads a URL and saves its contents to a file. |
+| `status(url)` | Gets the HTTP status code returned by a URL. |
+| `headers(url)` | Gets the response headers as a string array. |
+| `isOnline(url)` | Checks whether a URL responds with a successful HTTP status code. |
+| `isHttp(url)` | Checks whether a URL uses the HTTP scheme. |
+| `isHttps(url)` | Checks whether a URL uses the HTTPS scheme. |
+| `host(url)` | Gets the hostname from an absolute URL. Returns `null` if invalid. |
+| `timeout` | Gets or sets the shared HTTP client's request timeout. |
+| `userAgent` | Gets or sets the shared HTTP client's User-Agent header. |
+| `baseAddress` | Gets or sets the shared HTTP client's base address. |
 
 ### 🌐 Environment Variables
 
@@ -506,6 +574,23 @@ using static CSharp_Script.cs;
 - **Platform detection:** `is64Bit` and `is64BitOS` both report operating-system bitness. `is64BitProcess` reports the bitness of the running process.
 - **GUIDs:** `guid()` returns the standard hyphenated representation. `guidN()` returns the same kind of GUID without hyphens.
 - **Exceptions:** These helpers generally preserve the exceptions thrown by the underlying .NET methods. They are convenience wrappers, not exception-handling replacements.
+- **Stopwatch:** All `timer...` helpers use one shared stopwatch instance. They do not create independent timers. Use `timerRestart()` to begin a fresh measurement, `timerStop()` to pause it, and `timerResume()` or `timerStart()` to continue it.
+- **Stopwatch precision:** `timerElapsed` returns a `TimeSpan`. `timerMs` returns whole milliseconds, while `timerTicks` returns stopwatch ticks. Stopwatch ticks are not necessarily equivalent to `TimeSpan` ticks.
+- **Trace output:** Trace methods write through .NET trace listeners, not directly to the console. Output depends on the configured listeners and application environment.
+- **Trace lifecycle:** `traceFlush()` flushes buffered output. `traceClose()` closes trace listeners, so it should generally be called when tracing is finished.
+- **Trace configuration:** Trace output can depend on build configuration, compilation symbols, and listener configuration.
+
+- **Regex:** Regex helpers use .NET's `System.Text.RegularExpressions` APIs. Patterns follow standard NET regular expression syntax. `RegexOptions` can be used to configure matching behavior.
+- **Regex overloads:** `replace` and `split` support regex overloads that require a `RegexOptions` argument, keeping them distinguishable from the regular string-based overloads.
+- **Regex replacement:** `replaceFirst` replaces only the first match. The other regex replacement method replaces all matches.
+- **HTTP client:** HTTP helpers share one static `HttpClient` instance to allow connection reuse and avoid repeatedly creating clients.
+- **HTTP responses:** Methods that return response content throw an exception for unsuccessful HTTP status codes. `status` returns the status code without requiring a successful response.
+- **HTTP availability:** `isOnline` performs an HTTP GET request and checks for a successful status code. It does not guarantee general internet connectivity.
+- **HTTP configuration:** Configure `timeout`, `userAgent`, and `baseAddress` before sending requests. Some `HttpClient` settings cannot be changed after requests have started.
+- **HTTP content:** `post`, `put`, and `patch` send JSON content by default. Use `send` to specify a different content type or HTTP method.
+- **HTTP downloads:** `downloadFile` downloads the response into memory before writing it to disk.
+- **HTTP cancellation:** The GET overload accepts a `CancellationToken`. Other HTTP methods do not currently expose cancellation-token overloads.
+- **HTTP errors:** Network failures, timeouts, invalid URLs, and unsuccessful responses can throw standard .NET exceptions.
 
 ## 📄 License
 
@@ -528,7 +613,7 @@ Attribution must be visible to end users, such as in your project's README, cred
 
 This requirement also applies to modified and redistributed versions.
 
-See the license file for the complete license terms.
+See the [`LICENSE`](LICENSE) file for the complete license terms.
 
 ## find IT4 online hehe
 
