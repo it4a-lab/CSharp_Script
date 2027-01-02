@@ -162,7 +162,7 @@ using static CSharp_Script.cs;
 | `cursorPos` | Gets or sets the cursor position as `(left, top)`. |
 | `keyAvailable` | Checks whether a console key press is available. |
 
-**### 📝 Trace**
+### 📝 Trace
 
 | Method | Description |
 |---|---|
@@ -186,6 +186,36 @@ using static CSharp_Script.cs;
 | `toString(value)` | Converts an object to a string using invariant culture. Returns an empty string for `null`. |
 | `toByte(value)` | Converts a string to a byte using invariant culture. |
 | `toDecimal(value)` | Converts a string to a decimal using invariant culture. |
+
+### Conversion with fallback
+
+Convert strings to numeric or boolean values, returning a fallback when conversion fails. String conversion returns the fallback only when the input is `null`.
+
+| Method | Description |
+|---|---|
+| `toInt(value, fallback)` | Converts a string to an integer using invariant culture, or returns the fallback. |
+| `toLong(value, fallback)` | Converts a string to a long integer using invariant culture, or returns the fallback. |
+| `toFloat(value, fallback)` | Converts a string to a float using invariant culture, or returns the fallback. |
+| `toDouble(value, fallback)` | Converts a string to a double using invariant culture, or returns the fallback. |
+| `toBool(value, fallback)` | Converts a string to a boolean, or returns the fallback. |
+| `toString(value, fallback)` | Converts an object to a string using invariant culture, or returns the fallback for null. |
+| `toByte(value, fallback)` | Converts a string to a byte using invariant culture, or returns the fallback. |
+| `toDecimal(value, fallback)` | Converts a string to a decimal using invariant culture, or returns the fallback. |F
+
+### Try conversion
+
+Attempts to convert a value without throwing an exception. Returns `true` if conversion succeeds, otherwise returns `false` and assigns the default value to the output parameter.
+
+| Method | Description |
+|---|---|
+| `tryInt(value, out result)` | Attempts to convert a string to an integer using invariant culture. |
+| `tryLong(value, out result)` | Attempts to convert a string to a long integer using invariant culture. |
+| `tryFloat(value, out result)` | Attempts to convert a string to a float using invariant culture. |
+| `tryDouble(value, out result)` | Attempts to convert a string to a double using invariant culture. |
+| `tryBool(value, out result)` | Attempts to convert a string to a boolean. |
+| `tryString(value, out result)` | Attempts to convert an object to a string using invariant culture. |
+| `tryByte(value, out result)` | Attempts to convert a string to a byte using invariant culture. |
+| `tryDecimal(value, out result)` | Attempts to convert a string to a decimal using invariant culture. |
 
 ### 💻 System
 
@@ -274,7 +304,7 @@ using static CSharp_Script.cs;
 | `randomBytes(length)` | Generates an array of random bytes. |
 | `randomName(length)` | Generates a pseudorandom alphanumeric name containing only uppercase letters, lowercase letters, and digits. Defaults to 12 characters. Length must be between 3 and 20 characters. |
 
-**### ⏱️ Stopwatch**
+### ⏱️ Stopwatch
 
 | Method / Property | Description |
 |---|---|
@@ -310,6 +340,12 @@ using static CSharp_Script.cs;
 
 | Property | Description |
 |---|---|
+| `year` | Gets the current local year. |
+| `month` | Gets the current local month (1–12). |
+| `day` | Gets the current local day of the month. |
+| `hour` | Gets the current local hour (0–23). |
+| `minute` | Gets the current local minute. |
+| `second` | Gets the current local second. |
 | `now` | Gets the current local date and time. |
 | `utcNow` | Gets the current UTC date and time. |
 | `today` | Gets the current local date with the time set to midnight. |
@@ -318,6 +354,37 @@ using static CSharp_Script.cs;
 | `unixTime` | Gets the current Unix timestamp in seconds. |
 | `unixTimeMs` | Gets the current Unix timestamp in milliseconds. |
 | `unixTimeTicks` | Gets the current UTC time as .NET ticks. |
+
+### 📅 Date & Time — Additional Methods
+
+| Method | Description |
+|---|---|
+| `addDays(value, days)` | Adds a specified number of days to a date. |
+| `addHours(value, hours)` | Adds hours to a date. |
+| `addMinutes(value, minutes)` | Adds minutes to a date. |
+| `addSeconds(value, seconds)` | Adds seconds to a date. |
+| `addMonths(value, months)` | Adds months to a date. |
+| `addYears(value, years)` | Adds years to a date. |
+| `difference(start, end)` | Gets the difference between two dates as a `TimeSpan`. |
+| `diffDays(start, end)` | Gets the difference in total days. |
+| `diffHours(start, end)` | Gets the difference in total hours. |
+| `diffMinutes(start, end)` | Gets the difference in total minutes. |
+| `diffSeconds(start, end)` | Gets the difference in total seconds. |
+| `isToday(value)` | Checks whether a date represents today. |
+| `isWeekend(value)` | Checks whether a date falls on Saturday or Sunday. |
+| `isWeekday(value)` | Checks whether a date falls on a weekday. |
+| `startOfDay(value)` | Gets the beginning of the specified day. |
+| `endOfDay(value)` | Gets the last tick of the specified day. |
+| `startOfMonth(value)` | Gets the first day of the specified month. |
+| `endOfMonth(value)` | Gets the last tick of the specified month. |
+| `daysInMonth(year, month)` | Gets the number of days in a specified month. |
+| `parseDate(value)` | Parses a date string using the current culture. |
+| `formatTime(value, format = "HH:mm:ss")` | Formats a date using the current culture and specified format. |
+| `fromUnixTime(timestamp)` | Converts a Unix timestamp in seconds to local date and time. |
+| `fromUnixTimeMs(timestamp)` | Converts a Unix timestamp in milliseconds to local date and time. |
+| `toUnixTime(value)` | Converts a date to a Unix timestamp in seconds. |
+| `toUnixTimeMs(value)` | Converts a date to a Unix timestamp in milliseconds. |
+| `tryParseDate(value, out result)` | Attempts to parse a date string using the current culture. Returns `false` if parsing fails. |
 
 ### 🔤 Strings
 
@@ -348,6 +415,26 @@ using static CSharp_Script.cs;
 | `concat(values)` | Concatenates multiple objects into a string. |
 | `reverse(value)` | Reverses a string by text elements rather than individual UTF-16 characters. |
 
+### 🔤 String Extensions
+
+| Method | Description |
+|---|---|
+| `capitalize(value)` | Capitalizes the first character of a string. |
+| `titleCase(value)` | Converts a string to title case using the current culture. |
+| `wordCount(value)` | Counts the number of whitespace-separated words. |
+| `truncate(value, maxLength, suffix = "...")` | Truncates a string to the specified maximum length, optionally adding a suffix. |
+| `removeDigits(value)` | Removes all numeric digits from a string. |
+| `keepDigits(value)` | Keeps only numeric digits from a string. |
+| `removeLetters(value)` | Removes all letters from a string. |
+| `reverseWords(value)` | Reverses the order of words in a string. |
+| `removePrefix(value, prefix)` | Removes the specified prefix if present. |
+| `removeSuffix(value, suffix)` | Removes the specified suffix if present. |
+| `lines(value)` | Splits a string into lines. |
+| `words(value)` | Splits a string into words. |
+| `equalsIgnoreCase(a, b)` | Compares two strings without considering case. |
+| `padCenter(value, width, padding = ' ')` | Centers a string by padding both sides. |
+| `slugify(value)` | Converts a string into a URL-friendly slug. |
+
 ### 🔎 Regex
 
 | Method | Description |
@@ -363,6 +450,33 @@ using static CSharp_Script.cs;
 | `escape(value)` | Escapes regex special characters in a string. |
 | `unescape(value)` | Removes regex escaping from a string. |
 
+### 🧮 Arrays
+
+| Method | Description |
+|---|---|
+| `first(items)` | Gets the first element of a collection, or the default value if empty. |
+| `last(items)` | Gets the last element of a collection, or the default value if empty. |
+| `sort(items)` | Returns a sorted array in ascending order. |
+| `sortDescending(items)` | Returns a sorted array in descending order. |
+| `unique(items)` | Returns an array containing distinct elements. |
+| `reverseArray(items)` | Returns an array with elements in reverse order. |
+| `concatArrays(arrays)` | Concatenates multiple arrays into one array. |
+| `slice(items, start, length)` | Extracts a section of an array. |
+| `take(items, count)` | Gets the specified number of elements from the beginning. |
+| `skip(items, count)` | Skips the specified number of elements. |
+| `fill(length, value)` | Creates an array filled with the specified value. |
+| `createArray(length, generator)` | Creates an array using a function that generates each element from its index. |
+| `arrayContains(items, value)` | Checks whether an array contains a value. |
+| `arrayIndexOf(items, value)` | Gets the index of the first matching element. |
+| `arrayLastIndexOf(items, value)` | Gets the index of the last matching element. |
+| `distinctBy(items, selector)` | Returns distinct elements based on a selected key. |
+| `flatten(items)` | Flattens a collection of collections into one array. |
+| `resize(items, size)` | Resizes an array to the specified length. |
+| `shuffleArray(items)` | Returns a randomly shuffled array. |
+| `removeAtArray(items, index)` | Returns a new array with the element at the specified index removed. |
+| `insertArray(items, index, value)` | Returns a new array with an element inserted at the specified index. |
+| `arrayLength(items)` | Gets the length of an array. |
+
 ### 📦 Collections
 
 | Method | Description |
@@ -372,6 +486,77 @@ using static CSharp_Script.cs;
 | `indexOf(items, value)` | Gets the index of a value in an `IList<T>`. |
 | `shuffle(items)` | Randomly shuffles an `IList<T>` in place. |
 | `randomItem(items)` | Gets a random item from an `IReadOnlyList<T>`. |
+
+### 📚 Stacks
+
+| Method | Description |
+|---|---|
+| `newStack<T>()` | Creates an empty stack. |
+| `newStack<T>(items)` | Creates a stack from an enumerable collection. |
+| `push(stack, value)` | Adds an item to the top of the stack. |
+| `pop(stack)` | Removes and returns the item at the top of the stack. |
+| `peekStack(stack)` | Returns the item at the top without removing it. |
+| `stackCount(stack)` | Gets the number of items in the stack. |
+| `stackIsEmpty(stack)` | Checks whether the stack is empty. |
+| `clearStack(stack)` | Removes all items from the stack. |
+| `stackToArray(stack)` | Converts the stack to an array. |
+
+### 🚶 Queues
+
+| Method | Description |
+|---|---|
+| `newQueue<T>()` | Creates an empty queue. |
+| `newQueue<T>(items)` | Creates a queue from an enumerable collection. |
+| `enqueue(queue, value)` | Adds an item to the end of the queue. |
+| `dequeue(queue)` | Removes and returns the item at the front of the queue. |
+| `peekQueue(queue)` | Returns the item at the front without removing it. |
+| `queueCount(queue)` | Gets the number of items in the queue. |
+| `queueIsEmpty(queue)` | Checks whether the queue is empty. |
+| `clearQueue(queue)` | Removes all items from the queue. |
+| `queueToArray(queue)` | Converts the queue to an array. |
+
+### 📋 Lists
+
+| Method | Description |
+|---|---|
+| `newList<T>()` | Creates an empty list. |
+| `newList<T>(items)` | Creates a list initialized with the specified collection. |
+| `add(list, value)` | Adds an element to a list. |
+| `addRange(list, items)` | Adds multiple elements to a list. |
+| `remove(list, value)` | Removes the first matching element. Returns whether removal succeeded. |
+| `removeAt(list, index)` | Removes and returns the element at the specified index. |
+| `insertAt(list, index, value)` | Inserts an element at the specified index. |
+| `clearList(list)` | Removes all elements from a list. |
+| `reverseList(list)` | Reverses a list in place. |
+| `sortList(list)` | Sorts a list in place. |
+| `shuffleList(list)` | Randomly shuffles a list in place. |
+| `listContains(list, value)` | Checks whether a list contains a value. |
+| `listIndexOf(list, value)` | Gets the index of the first matching element. |
+| `listCount(list)` | Gets the number of elements in a list. |
+| `listToArray(list)` | Converts a list into an array. |
+| `filterList(list, predicate)` | Returns elements that satisfy the specified condition. |
+| `mapList(list, selector)` | Transforms list elements into a new list. |
+| `find(list, predicate)` | Gets the first element matching the specified condition. |
+| `removeDuplicates(items)` | Returns a list containing distinct elements. |
+
+### 📖 Dictionaries
+
+| Method | Description |
+|---|---|
+| `newDictionary<TKey, TValue>()` | Creates an empty dictionary. |
+| `newDictionary<TKey, TValue>(items)` | Creates a dictionary initialized with the specified entries. |
+| `setValue(dictionary, key, value)` | Adds or updates a dictionary entry. |
+| `getValue(dictionary, key)` | Gets the value associated with a key, or the default value if unavailable. |
+| `getOrDefault(dictionary, key, defaultValue)` | Gets a value or returns the specified fallback value. |
+| `hasKey(dictionary, key)` | Checks whether a dictionary contains a key. |
+| `hasValue(dictionary, value)` | Checks whether a dictionary contains a value. |
+| `removeKey(dictionary, key)` | Removes an entry by key. |
+| `keys(dictionary)` | Gets all dictionary keys as an array. |
+| `values(dictionary)` | Gets all dictionary values as an array. |
+| `dictionaryCount(dictionary)` | Gets the number of dictionary entries. |
+| `clearDictionary(dictionary)` | Removes all dictionary entries. |
+| `merge(first, second)` | Merges two dictionaries into a new dictionary. |
+| `copyDictionary(dictionary)` | Creates a copy of a dictionary. |
 
 ### 📁 Files & Paths
 
@@ -394,8 +579,6 @@ using static CSharp_Script.cs;
 | `appendFile(path, content)` | Appends text to a file. |
 | `readLines(path)` | Reads all lines from a file into a string array. |
 | `writeLines(path, lines)` | Writes a collection of lines to a file. |
-| `readBytes(file)` | Reads all bytes from a file. |
-| `writeBytes(file, bytes)` | Writes bytes to a file. |
 | `fileExists(path)` | Checks whether a file exists. |
 | `folderExists(path)` | Checks whether a directory exists. |
 | `deleteFile(path)` | Deletes a file. |
@@ -411,6 +594,52 @@ using static CSharp_Script.cs;
 | `fileName(path)` | Gets the file name and extension. |
 | `fileNameWithoutExtension(path)` | Gets the file name without its extension. |
 | `extension(path)` | Gets the file extension. |
+| `appendLine(path, value)` | Appends text followed by a newline to a file. |
+| `readFirstLine(path)` | Reads the first line of a file, or returns an empty string if the file has no lines. |
+| `readLastLine(path)` | Reads the last line of a file, or returns an empty string if the file has no lines. |
+| `createFileIfNotExists(path)` | Creates an empty file only if it does not already exist. |
+| `createFolderIfNotExists(path)` | Creates a directory if it does not already exist. |
+| `fileCreated(path)` | Gets the file's creation date and time. |
+| `fileModified(path)` | Gets the file's last modification date and time. |
+| `getFilesRecursive(path)` | Gets all files in a directory and its subdirectories. |
+| `getFoldersRecursive(path)` | Gets all subdirectories recursively. |
+| `readFileOrDefault(path, fallback = "")` | Reads all text from a file, or returns the fallback if the file cannot be read. |
+| `getEnv(name, fallback = "")` | Gets an environment variable, or returns the fallback if it is not set. |
+
+### ⚡ Async & Tasks
+
+| Method | Description |
+|---|---|
+| `delay(milliseconds)` | Returns a task that completes after the specified number of milliseconds. |
+| `delay(time, cancellationToken)` | Asynchronously waits for a specified `TimeSpan`, with cancellation support. |
+| `runAsync(action)` | Executes an action asynchronously. |
+| `runAsync(function)` | Executes a function asynchronously and returns its result. |
+| `isCompleted(task)` | Checks whether a task has completed. |
+| `isRunning(task)` | Checks whether a task is currently running. |
+| `isCanceled(task)` | Checks whether a task was canceled. |
+| `isFaulted(task)` | Checks whether a task completed with an exception. |
+| `taskStatus(task)` | Gets the current status of a task. |
+| `wait(task)` | Synchronously waits for a task to complete. |
+| `waitTimeout(task, timeout)` | Waits for a task up to the specified timeout. |
+| `waitAll(tasks)` | Waits for all specified tasks to complete. |
+| `waitAny(tasks)` | Waits until any specified task completes. |
+| `newCancellation()` | Creates a new `CancellationTokenSource`. |
+| `cancel(source)` | Requests cancellation through a cancellation token source. |
+| `isCancellationRequested(token)` | Checks whether cancellation has been requested. |
+| `readFileAsync(path)` | Asynchronously reads all text from a file. |
+| `writeFileAsync(path, content)` | Asynchronously writes text to a file. |
+| `appendFileAsync(path, content)` | Asynchronously appends text to a file. |
+| `readBytesAsync(path)` | Asynchronously reads a file into a byte array. |
+| `writeBytesAsync(path, bytes)` | Asynchronously writes bytes to a file. |
+| `readLinesAsync(path)` | Asynchronously reads all lines from a file. |
+| `readStreamAsync(stream)` | Asynchronously reads a stream into a string. |
+| `writeStreamAsync(stream, content)` | Asynchronously writes text to a stream. |
+| `retryAsync(action, attempts)` | Retries an asynchronous operation a specified number of times. |
+| `timeoutAsync(task, timeout)` | Applies a timeout to an asynchronous operation. |
+| `forEachAsync(items, action)` | Executes an asynchronous operation sequentially for each item. |
+| `parallelForEachAsync(items, action)` | Executes asynchronous operations concurrently for each item. |
+| `parallelForEachAsync(items, action, maxConcurrency)` | Executes asynchronous operations with a maximum concurrency limit. |
+| `writeLinesAsync(path, lines)` | Asynchronously writes a collection of lines to a file. |
 
 ### 🔢 Formatting
 
@@ -437,6 +666,27 @@ using static CSharp_Script.cs;
 | `isEmail(value)` | Performs basic email address syntax validation. |
 | `isUrl(value)` | Checks whether a string is an absolute HTTP or HTTPS URL. |
 
+### 🔍 Additional Validation
+
+| Method | Description |
+|---|---|
+| `isHex(value)` | Checks whether a string contains only hexadecimal characters. |
+| `isIPAddress(value)` | Checks whether a string represents a valid IP address. |
+| `isIPv4(value)` | Checks whether a string represents an IPv4 address. |
+| `isIPv6(value)` | Checks whether a string represents an IPv6 address. |
+| `isPositive(value)` | Checks whether a number is greater than zero. |
+| `isNegative(value)` | Checks whether a number is less than zero. |
+| `isEven(value)` | Checks whether an integer is even. |
+| `isOdd(value)` | Checks whether an integer is odd. |
+| `isBetween(value, min, max)` | Checks whether a number is within the specified range. |
+| `isAlpha(value)` | Checks whether a string contains only letters. |
+| `isAlphaNumeric(value)` | Checks whether a string contains only letters and numbers. |
+| `isDigits(value)` | Checks whether a string contains only digits. |
+| `isUpper(value)` | Checks whether a string contains only uppercase letters. |
+| `isLower(value)` | Checks whether a string contains only lowercase letters. |
+| `isNullOrDefault(value)` | Checks whether a value is null or equal to its default value. |
+
+
 ### 📄 JSON
 
 | Method | Description |
@@ -449,6 +699,61 @@ using static CSharp_Script.cs;
 | `fromJson<T>(json, typeInfo)` | Deserializes JSON using source-generated metadata (Native AOT). |
 | `writeJson(file, value, typeInfo)` | Serializes an object and writes it to a file using source-generated metadata (Native AOT). |
 | `readJson<T>(file, typeInfo)` | Reads JSON from a file and deserializes it into the specified type using source-generated metadata (Native AOT). |
+| `tryFromJson<T>(json, out result)` | Attempts to deserialize JSON into the specified type. Returns `false` if the JSON is null or invalid. |
+| `tryFromJson<T>(json, typeInfo, out result)` | Attempts to deserialize JSON using source-generated metadata. |
+| `readJsonOrDefault<T>(file, fallback)` | Reads and deserializes a JSON file, or returns the fallback if reading or deserialization fails. |
+| `readJsonOrDefault<T>(file, fallback, typeInfo)` | Reads JSON using source-generated metadata, or returns the fallback if reading or deserialization fails. |
+
+### 📄 XML
+
+| Method | Description |
+|---|---|
+| `newXml()` | Creates a new XML document. |
+| `newXml(rootName)` | Creates a new XML document with a specified root element. |
+| `parseXml(xml)` | Parses an XML string into an `XDocument`. |
+| `readXml(path)` | Reads an XML document from a file. |
+| `writeXml(path, document)` | Writes an XML document to a file. |
+| `xmlToString(document)` | Converts an XML document into a string. |
+| `xmlGet(element, name)` | Gets a child element by name. |
+| `xmlGetDescendants(element, name)` | Gets all descendant elements matching a name. |
+| `xmlGetRoot(document)` | Gets the root element of an XML document. |
+| `xmlGetParent(element)` | Gets the parent element. |
+| `xmlGetAttribute(element, name)` | Gets an attribute by name. |
+| `xmlSetAttribute(element, name, value)` | Sets or updates an attribute. |
+| `xmlAddAttribute(element, name, value)` | Adds an attribute to an element. |
+| `xmlRemoveAttribute(element, name)` | Removes an attribute from an element. |
+| `xmlAdd(element, child)` | Adds a child element. |
+| `xmlAddElement(element, name, value)` | Creates and adds a child element with a value. |
+| `xmlRemove(element)` | Removes an XML element. |
+| `xmlRemoveElements(element, name)` | Removes child elements matching a name. |
+| `xmlChildren(element)` | Gets the direct child elements. |
+| `xmlElements(element)` | Gets the child elements. |
+| `xmlCount(element)` | Gets the number of child elements. |
+| `xmlExists(element, name)` | Checks whether a child element exists. |
+| `xmlToDictionary(element)` | Converts XML child elements into a dictionary. |
+| `validateXml(xml)` | Checks whether an XML string is valid. |
+| `formatXml(xml)` | Formats XML with indentation. |
+| `minifyXml(xml)` | Removes unnecessary XML formatting whitespace. |
+| `xmlSelect(element, xpath)` | Selects XML nodes using an XPath expression. |
+| `xmlSelectSingle(element, xpath)` | Selects the first matching XML node using XPath. |
+| `serializeXml(value)` | Serializes an object into XML using `XmlSerializer`. |
+| `deserializeXml<T>(xml)` | Deserializes XML into the specified type. |
+| `readXmlAsync(path)` | Asynchronously reads an XML document from a file. |
+| `writeXmlAsync(path, document)` | Asynchronously writes an XML document to a file. |
+| `newXmlElement(name)` | Creates a new XML element with the specified name. |
+| `newXmlElement(name, value)` | Creates a new XML element with the specified name and value. |
+| `parseXmlElement(xml)` | Parses an XML string into an `XElement`. |
+| `xmlString(document)` | Converts an XML document into a string. |
+| `xmlString(element)` | Converts an XML element into a string. |
+| `xmlValue(element, name)` | Gets the value of a child element by name. |
+| `xmlAttribute(element, name)` | Gets the value of an attribute by name. |
+| `xmlSet(element, name, value)` | Sets the value of a child element, creating it if it does not exist. |
+| `xmlDescendants(element, name)` | Gets all descendant elements matching the specified name. |
+| `xmlRoot(document)` | Gets the root element of an XML document. |
+| `xmlParent(element)` | Gets the parent element of an XML element. |
+| `isValidXml(xml)` | Checks whether an XML string is valid and well-formed. |
+| `xmlSelectAll(element, xpath)` | Selects all XML elements matching the specified XPath expression. |
+| `getXmlAsync(url)` | Asynchronously retrieves XML content from a URL and returns it as a formatted XML string. |
 
 ### 🌐 HTTP / HTTPS
 
@@ -464,7 +769,8 @@ using static CSharp_Script.cs;
 | `send(method, url, content = null, contentType = "application/json")` | Sends a custom HTTP request using the specified method, URL, and optional content. |
 | `download(url)` | Downloads a URL and returns its response body as a string. |
 | `downloadBytes(url)` | Downloads a URL and returns its contents as a byte array. |
-| `downloadFile(url, destination)` | Downloads a URL and saves its contents to a file. |
+| `downloadFile(url, destination)` | Downloads a URL directly to a file using streaming. |
+| `downloadFile(url, destination, cancellationToken)` | Downloads a URL to a file using streaming with cancellation support. |
 | `status(url)` | Gets the HTTP status code returned by a URL. |
 | `headers(url)` | Gets the response headers as a string array. |
 | `isOnline(url)` | Checks whether a URL responds with a successful HTTP status code. |
@@ -474,6 +780,85 @@ using static CSharp_Script.cs;
 | `timeout` | Gets or sets the shared HTTP client's request timeout. |
 | `userAgent` | Gets or sets the shared HTTP client's User-Agent header. |
 | `baseAddress` | Gets or sets the shared HTTP client's base address. |
+
+### CancellationToken overloads
+
+The following HTTP methods support cancellation through a `CancellationToken`:
+
+| Method | Description |
+|---|---|
+| `post(url, content, cancellationToken)` | Sends an HTTP POST request with JSON content. |
+| `put(url, content, cancellationToken)` | Sends an HTTP PUT request with JSON content. |
+| `patch(url, content, cancellationToken)` | Sends an HTTP PATCH request with JSON content. |
+| `delete(url, cancellationToken)` | Sends an HTTP DELETE request. |
+| `head(url, cancellationToken)` | Sends an HTTP HEAD request. |
+| `send(method, url, content, contentType, cancellationToken)` | Sends a custom HTTP request. |
+| `download(url, cancellationToken)` | Downloads a URL as a string. |
+| `downloadBytes(url, cancellationToken)` | Downloads a URL as a byte array. |
+| `status(url, cancellationToken)` | Gets the HTTP status code. |
+| `headers(url, cancellationToken)` | Gets the response headers. |
+| `isOnline(url, cancellationToken)` | Checks whether a URL responds successfully. |
+| `getJson<T>(url, cancellationToken)` | Gets and deserializes a JSON response. |
+| `postJson<T>(url, data, cancellationToken)` | Sends JSON data and deserializes the response. |
+| `getStringAsync(url, cancellationToken)` | Gets the response body as a string. |
+| `getBytesAsync(url, cancellationToken)` | Gets the response body as a byte array. |
+| `getResponseAsync(url, cancellationToken)` | Gets an HTTP response without buffering its content. |
+
+### Authentication
+
+| Method | Description |
+|---|---|
+| `setBearerToken(token)` | Sets the shared HTTP client's Bearer authentication token. |
+| `clearBearerToken()` | Removes the shared HTTP client's Bearer authentication token. |
+| `bearerToken` | Gets the currently configured Bearer token. |
+
+### Headers
+
+| Method | Description |
+|---|---|
+| `setHeader(name, value)` | Sets a default HTTP request header on the shared HTTP client. |
+| `removeHeader(name)` | Removes a default HTTP request header. |
+| `getHeader(name)` | Gets a default HTTP request header, or returns `null` if it is not set. |
+
+### 🌐 Networking
+
+| Method | Description |
+|---|---|
+| `networkAvailable()` | Checks whether a network connection is available. |
+| `hostName` | Gets the local computer's hostname. |
+| `getHostAddresses(host)` | Asynchronously resolves a hostname into IP addresses. |
+| `getHostEntry(host)` | Asynchronously retrieves DNS information for a hostname. |
+| `getLocalIP()` | Gets a local IP address. |
+| `parseIP(value)` | Parses a string into an `IPAddress`. |
+| `tryParseIP(value, out address)` | Attempts to parse a string into an IP address without throwing an exception. |
+| `pingAsync(host)` | Asynchronously sends a ping request to a host. |
+| `isPortOpenAsync(host, port)` | Checks whether a TCP port is accepting connections. |
+| `createTcpClient()` | Creates a new TCP client. |
+| `connectTcpAsync(client, host, port)` | Asynchronously connects a TCP client to a server. |
+| `sendTcpAsync(client, data)` | Asynchronously sends data through a TCP connection. |
+| `receiveTcpAsync(client)` | Asynchronously receives data through a TCP connection. |
+| `closeTcp(client)` | Closes a TCP client connection. |
+| `createUdpClient()` | Creates a new UDP client. |
+| `sendUdpAsync(client, data, host, port)` | Asynchronously sends a UDP datagram to a destination. |
+| `receiveUdpAsync(client)` | Asynchronously receives a UDP datagram. |
+| `closeUdp(client)` | Closes a UDP client. |
+| `getNetworkInterfaces()` | Gets the available network interfaces. |
+| `getNetworkInterfaceDetails()` | Gets detailed information about network interfaces. |
+| `getJson<T>(url)` | Sends an HTTP GET request and deserializes the JSON response into the specified type. |
+| `postJson<T>(url, data)` | Sends JSON data through HTTP POST and deserializes the response into the specified type. |
+| `getResponseAsync(url)` | Sends an HTTP request and returns the HTTP response. |
+| `getStringAsync(url)` | Sends an HTTP request and returns the response body as a string. |
+| `getBytesAsync(url)` | Sends an HTTP request and returns the response body as bytes. |
+| `queryString(parameters)` | Converts key-value pairs into a URL query string. |
+| `buildUrl(url, parameters)` | Builds a URL with the specified query parameters. |
+| `resolveHostAsync(hostname)` | Asynchronously resolves a hostname into an array of IP addresses. |
+| `resolveHostStringsAsync(hostname)` | Asynchronously resolves a hostname into an array of IP address strings. |
+| `localIP` | Gets the local computer's IPv4 address, excluding loopback addresses. |
+| `newTcpClient()` | Creates a new TCP client. |
+| `connectTcpAsync(host, port)` | Asynchronously connects to a server and returns the connected TCP client. Disposes the client if the connection fails. |
+| `newUdpClient()` | Creates a new UDP client. |
+| `networkInterfaces()` | Gets the names of all available network interfaces. |
+| `networkDetails()` | Gets detailed information about network interfaces, including their names, types, and operational statuses. |
 
 ### 🌐 Environment Variables
 
@@ -542,6 +927,31 @@ using static CSharp_Script.cs;
 | `readBytes(file)` | Reads a file into a byte array. |
 | `writeBytes(file, bytes)` | Writes a byte array to a file. |
 
+### 🗜️ Compression
+
+| Method | Description |
+|---|---|
+| `gzip(data)` | Compresses a byte array using GZip and returns the compressed bytes. |
+| `ungzip(data)` | Decompresses GZip-compressed bytes. |
+| `deflate(data)` | Compresses a byte array using Deflate and returns the compressed bytes. |
+| `inflate(data)` | Decompresses Deflate-compressed bytes. |
+| `gzipString(value)` | Compresses a UTF-8 string using GZip and returns a Base64-encoded string. |
+| `ungzipString(value)` | Decodes and decompresses a Base64-encoded GZip string. |
+| `compressedSize(data)` | Gets the size in bytes of the data after GZip compression. |
+| `compressionRatio(original, compressed)` | Calculates the compressed size as a percentage of the original size. |
+
+### 🔗 Tuples
+
+| Method | Description |
+|---|---|
+| `pair(first, second)` | Creates a tuple containing two values. |
+| `triple(first, second, third)` | Creates a tuple containing three values. |
+| `quad(a, b, c, d)` | Creates a tuple containing four values. |
+| `swap(first, second)` | Returns a tuple with the two values swapped. |
+| `duplicate(value)` | Creates a tuple containing the same value twice. |
+| `zipPair(first, second)` | Creates a tuple containing two values. |
+| `withIndex(value, index)` | Creates a tuple containing a value and its index. |
+
 ---
 
 ## 📝 Notes & Behavior
@@ -591,6 +1001,11 @@ using static CSharp_Script.cs;
 - **HTTP downloads:** `downloadFile` downloads the response into memory before writing it to disk.
 - **HTTP cancellation:** The GET overload accepts a `CancellationToken`. Other HTTP methods do not currently expose cancellation-token overloads.
 - **HTTP errors:** Network failures, timeouts, invalid URLs, and unsuccessful responses can throw standard .NET exceptions.
+
+- **Stacks:** Stacks use last-in, first-out (LIFO) order. `pop` and `peekStack` throw an `InvalidOperationException` if the stack is empty.
+- **Queues:** Queues use first-in, first-out (FIFO) order. `dequeue` and `peekQueue` throw an `InvalidOperationException` if the queue is empty.
+- **Compression:** `gzip` and `deflate` return byte arrays. `gzipString` returns Base64 text so compressed string data can be stored or transferred as text. `compressionRatio` returns a percentage, where values below 100 indicate a smaller compressed size.
+- **File lines:** `readFirstLine` and `readLastLine` return an empty string when the file contains no lines. File and directory operations can throw standard .NET I/O exceptions.
 
 ## 📄 License
 
